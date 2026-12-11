@@ -290,7 +290,7 @@ namespace ChatCommands
                     }
                 }
                 if (Managers.GetManager<PopupsHandler>() != null)
-                    AccessTools.FieldRefAccess<PopupsHandler, List<PopupData>>(Managers.GetManager<PopupsHandler>(), "popupsToPop").Add(new PopupData(group.GetImage(), $"Spawned {amount} {Readable.GetGroupName(group)}", 2));
+                    AccessTools.FieldRefAccess<PopupsHandler, List<PopupData>>(Managers.GetManager<PopupsHandler>(), "_popupsToPop").Add(new PopupData(group.GetImage(), $"Spawned {amount} {Readable.GetGroupName(group)}", 2));
             }
             ChatHandler.Instance.SendServiceMessage(builder.ToString());
 

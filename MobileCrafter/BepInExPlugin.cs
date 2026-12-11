@@ -9,12 +9,11 @@ using UnityEngine.InputSystem;
 
 namespace MobileCrafter
 {
-    [BepInPlugin("MobileCrafter", "Mobile Crafter", "0.3.2")]
+    [BepInPlugin("MobileCrafter", "Mobile Crafter", "0.3.3")]
     public class mobileCrafter : BaseUnityPlugin
     {
-        private static InputAction actionOpen;
         private static mobileCrafter context;
-        public static ConfigEntry<string> mobileCrafterKey;
+        public static ConfigEntry<Key> mobileCrafterKey;
         public static ConfigEntry<DataConfig.CraftableIn> mobileCrafterType;
         public static ConfigEntry<DataConfig.CraftableIn> craftAtStationType;
         public static ConfigEntry<string> titleText;
@@ -28,14 +27,13 @@ namespace MobileCrafter
         public void Awake()
         {
             context = this;
-            mobileCrafterKey = Config.Bind<string>("Options", "MobileCrafterKey", "<Keyboard>/p", "Key binding to open the crafter");
+            mobileCrafterKey = Config.Bind<Key>("Options", "OpenCrafterKey", Key.P, "Key binding to open the crafter");
+
             mobileCrafterType = Config.Bind<DataConfig.CraftableIn>("Options", "MobileCrafterType", DataConfig.CraftableIn.CraftStationT1, "Which crafter to base the mobile crafter on");
             craftAtStationType = Config.Bind<DataConfig.CraftableIn>("Options", "CraftAtStationType", DataConfig.CraftableIn.CraftStationT3, "Which crafter to craft the mobile crafter in");
             titleText = Config.Bind<string>("Text", "TitleText", "Mobile Crafter", "UI Title text");
             microchipText = Config.Bind<string>("Text", "MicrochipText", "Microchip - Mobile Crafter", "Microchip text");
 
-            actionOpen = new InputAction(binding: mobileCrafterKey.Value);
-            actionOpen.Enable();
 
             craftAction.craftTime = 1f;
             craftAction.craftableIdentifier = mobileCrafterType.Value;
@@ -52,7 +50,7 @@ namespace MobileCrafter
                 if (Managers.GetManager<WindowsHandler>()?.GetHasUiOpen() == true)
                     return;
 
-                if (actionOpen.WasPressedThisFrame())
+                if (mobileCrafterKey.Value != Key.None && Keyboard.current != null && Keyboard.current[mobileCrafterKey.Value].wasPressedThisFrame)
                 {
                     context.Logger.LogInfo("pressed crafter key");
                     if (MobileCrafterCanCraft || Managers.GetManager<GameSettingsHandler>().GetCurrentGameSettings().GetFreeCraft())

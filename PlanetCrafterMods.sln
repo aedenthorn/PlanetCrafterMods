@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.1.32319.34
+# Visual Studio Version 18
+VisualStudioVersion = 18.11.12328.437 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DrillSound", "DrillSound\DrillSound.csproj", "{0EE123A8-7EF4-4DF8-A712-AEF00B56D335}"
 EndProject
@@ -50,6 +50,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ResourceScan", "ResourceScan\ResourceScan.csproj", "{EB4CC90F-E8BD-4133-B773-FA54C45F9D46}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BeaconToggleMenu", "BeaconToggleMenu\BeaconToggleMenu.csproj", "{3C7A25A4-B7A3-E540-B2A2-20C38C7AEE1D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuildRestrictionTweaks", "BuildRestrictionTweaks\BuildRestrictionTweaks.csproj", "{AB5900DC-DF5B-7D00-144D-62FFA38D4542}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -153,6 +155,10 @@ Global
 		{3C7A25A4-B7A3-E540-B2A2-20C38C7AEE1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3C7A25A4-B7A3-E540-B2A2-20C38C7AEE1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3C7A25A4-B7A3-E540-B2A2-20C38C7AEE1D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AB5900DC-DF5B-7D00-144D-62FFA38D4542}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB5900DC-DF5B-7D00-144D-62FFA38D4542}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB5900DC-DF5B-7D00-144D-62FFA38D4542}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB5900DC-DF5B-7D00-144D-62FFA38D4542}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

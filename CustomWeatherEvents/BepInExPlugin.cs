@@ -149,7 +149,7 @@ namespace CustomWeatherEvents
 
                 __instance.tryToLaunchEventEvery = launchCheckInterval.Value;
             }
-            public static void Postfix(MeteoHandler __instance, List<MeteoEventData> ____meteoEvents)
+            public static void Postfix(List<MeteoEventData> ____meteoEvents)
             {
                 if (!modEnabled.Value)
                     return;

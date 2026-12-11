@@ -16,7 +16,7 @@ using UnityEngine.Networking;
 
 namespace CustomAudio
 {
-    [BepInPlugin("aedenthorn.CustomAudio", "CustomAudio", "0.3.0")]
+    [BepInPlugin("aedenthorn.CustomAudio", "CustomAudio", "0.3.1")]
     public partial class BepInExPlugin : BaseUnityPlugin
     {
         private static BepInExPlugin context;
@@ -179,12 +179,12 @@ namespace CustomAudio
         [HarmonyPatch(typeof(PopupsHandler), "Start")]
         public static class PopupsHandler_Start_Patch
         {
-            public static void Postfix(AudioResourcesHandler ___audioResourcesHandler)
+            public static void Postfix(AudioResourcesHandler ____audioResourcesHandler)
             {
                 if (!modEnabled.Value)
                     return;
                 Dbgl($"Started popups handler");
-                SetClips(___audioResourcesHandler);
+                SetClips(____audioResourcesHandler);
             }
         }
         [HarmonyPatch(typeof(PopupDisplayer), "Pop")]
@@ -199,12 +199,12 @@ namespace CustomAudio
                     string audio = popupData.GetType().GetField("audio").GetValue(popupData) as string;
                     if(audio != null && loadedClips.TryGetValue(audio, out AudioClip clip))
                     {
-                        FindObjectOfType<PopupsHandler>().soundContainerAlert.PlayOneShot(clip);
+                        Managers.GetManager<PopupsHandler>().soundContainerAlert.PlayOneShot(clip);
                         return;
                     }
                 }
                 
-                FindObjectOfType<PopupsHandler>().soundContainerAlert.PlayOneShot(Managers.GetManager<AudioResourcesHandler>().alertUnlockableUnlocked);
+                Managers.GetManager<PopupsHandler>().soundContainerAlert.PlayOneShot(Managers.GetManager<AudioResourcesHandler>().alertUnlockableUnlocked);
             }
         }
         public static IEnumerable<CodeInstruction> TryToDisplayPopup_Transpiler(IEnumerable<CodeInstruction> instructions)

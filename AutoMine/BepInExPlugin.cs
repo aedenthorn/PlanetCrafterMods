@@ -11,7 +11,7 @@ using UnityEngine.InputSystem;
 
 namespace AutoMine
 {
-    [BepInPlugin("aedenthorn.AutoMine", "AutoMine", "0.8.5")]
+    [BepInPlugin("aedenthorn.AutoMine", "AutoMine", "0.8.6")]
     public partial class BepInExPlugin : BaseUnityPlugin
     {
         private static BepInExPlugin context;
@@ -68,7 +68,7 @@ namespace AutoMine
                 {
                     intervalCheck.Value = !intervalCheck.Value;
                     if (Managers.GetManager<PopupsHandler>() != null)
-                        AccessTools.FieldRefAccess<PopupsHandler, List<PopupData>>(Managers.GetManager<PopupsHandler>(), "popupsToPop").Add(new CustomPopupData(null, $"AutoMine {(intervalCheck.Value ? "Enabled" : "Disabled")}", 2, true, null));
+                        AccessTools.FieldRefAccess<PopupsHandler, List<PopupData>>(Managers.GetManager<PopupsHandler>(), "_popupsToPop").Add(new CustomPopupData(null, $"AutoMine {(intervalCheck.Value ? "Enabled" : "Disabled")}", 2, true, null));
                     if (intervalCheck.Value)
                         elapsed = checkInterval.Value;
                     return;
@@ -95,7 +95,7 @@ namespace AutoMine
                                 if (wo is null)
                                     continue;
                                 specifiedID = wo.GetWorldObject().GetGroup().GetId();
-                                AccessTools.FieldRefAccess<PopupsHandler, List<PopupData>>(Managers.GetManager<PopupsHandler>(), "popupsToPop").Add(new PopupData(null, $"AutoMine Target Set To {specifiedID}", 2));
+                                AccessTools.FieldRefAccess<PopupsHandler, List<PopupData>>(Managers.GetManager<PopupsHandler>(), "_popupsToPop").Add(new PopupData(null, $"AutoMine Target Set To {specifiedID}", 2));
                                 Dbgl($"Found minable {specifiedID}");
                                 return;
                             }
@@ -103,7 +103,7 @@ namespace AutoMine
                     }
                     Dbgl($"No minable, nulling specified id");
                     specifiedID = null;
-                    AccessTools.FieldRefAccess<PopupsHandler, List<PopupData>>(Managers.GetManager<PopupsHandler>(), "popupsToPop").Add(new PopupData(null, $"AutoMine Target Reset", 2));
+                    AccessTools.FieldRefAccess<PopupsHandler, List<PopupData>>(Managers.GetManager<PopupsHandler>(), "_popupsToPop").Add(new PopupData(null, $"AutoMine Target Reset", 2));
                     return;
                 }
                 if (intervalCheck.Value)

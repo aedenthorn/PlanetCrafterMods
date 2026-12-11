@@ -11,7 +11,7 @@ using UnityEngine.InputSystem;
 
 namespace CraftFromContainers
 {
-    [BepInPlugin("aedenthorn.CraftFromContainers", "Craft From Containers", "0.7.1")]
+    [BepInPlugin("aedenthorn.CraftFromContainers", "Craft From Containers", "0.7.2")]
     public partial class BepInExPlugin : BaseUnityPlugin
     {
         private static BepInExPlugin context;
@@ -61,7 +61,7 @@ namespace CraftFromContainers
                 modEnabled.Value = !modEnabled.Value;
                 Dbgl($"Mod enabled: {modEnabled.Value}");
                 if(Managers.GetManager<PopupsHandler>() != null)
-                    AccessTools.FieldRefAccess<PopupsHandler, List<PopupData>>(Managers.GetManager<PopupsHandler>(), "popupsToPop").Add(new PopupData(null, $"Craft From Containers: {modEnabled.Value}", 2));
+                    AccessTools.FieldRefAccess<PopupsHandler, List<PopupData>>(Managers.GetManager<PopupsHandler>(), "_popupsToPop").Add(new PopupData(null, $"Craft From Containers: {modEnabled.Value}", 2));
             }
         }
 
@@ -76,7 +76,7 @@ namespace CraftFromContainers
                 {
                     Dbgl("Resources missing! Cancelling build.");
                     if (!string.IsNullOrEmpty(missingResources.Value.Trim()) && Managers.GetManager<PopupsHandler>() != null)
-                        AccessTools.FieldRefAccess<PopupsHandler, List<PopupData>>(Managers.GetManager<PopupsHandler>(), "popupsToPop").Add(new PopupData(____ghostGroupConstructible.GetImage(), missingResources.Value, 2));
+                        AccessTools.FieldRefAccess<PopupsHandler, List<PopupData>>(Managers.GetManager<PopupsHandler>(), "_popupsToPop").Add(new PopupData(____ghostGroupConstructible.GetImage(), missingResources.Value, 2));
                     if(____ghost != null)
                         Destroy(____ghost.gameObject);
                     ____ghost = null;
