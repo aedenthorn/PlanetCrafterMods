@@ -16,7 +16,7 @@ using UnityEngine.Networking;
 
 namespace CustomAudio
 {
-    [BepInPlugin("aedenthorn.CustomAudio", "CustomAudio", "0.3.1")]
+    [BepInPlugin("aedenthorn.CustomAudio", "CustomAudio", "0.3.2")]
     public partial class BepInExPlugin : BaseUnityPlugin
     {
         private static BepInExPlugin context;
@@ -24,10 +24,9 @@ namespace CustomAudio
         private static ConfigEntry<bool> modEnabled;
         private static ConfigEntry<bool> isDebug;
         private static ConfigEntry<bool> allowReload;
-        private static ConfigEntry<string> reloadKey;
+        private static ConfigEntry<Key> reloadKey;
 
         private static Dictionary<string, AudioClip> loadedClips = new Dictionary<string, AudioClip>();
-        private InputAction action;
 
         public static void Dbgl(string str = "", LogLevel logLevel = LogLevel.Debug)
         {
@@ -40,10 +39,8 @@ namespace CustomAudio
             modEnabled = Config.Bind<bool>("General", "Enabled", true, "Enable this mod");
             isDebug = Config.Bind<bool>("General", "IsDebug", true, "Enable debug logs");
             allowReload = Config.Bind<bool>("Options", "AllowReload", true, "Allow use of the reload key");
-            reloadKey = Config.Bind<string>("Options", "ReloadKey", "<Keyboard>/l", "Key to reload audio clips on-demand");
+            reloadKey = Config.Bind<Key>("Options", "LoadKey", Key.L, "Key to reload audio clips on-demand");
 
-            action = new InputAction(binding: reloadKey.Value);
-            action.Enable();
 
             var harmony = Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly(), null);
             Dbgl("Plugin awake");
@@ -60,25 +57,6 @@ namespace CustomAudio
                     );
                     break;
                 }
-            }
-        }
-
-
-        private void Update()
-        {
-            if (!modEnabled.Value)
-                return;
-            if (Managers.GetManager<WindowsHandler>()?.GetHasUiOpen() == true)
-                return;
-
-            if (action.WasPressedThisFrame())
-            {
-                var audioResourcesHandler = Managers.GetManager<AudioResourcesHandler>();
-                if (audioResourcesHandler is null)
-                    return;
-                loadedClips.Clear();
-                LoadAudioClips();
-                SetClips(audioResourcesHandler);
             }
         }
 
@@ -175,7 +153,24 @@ namespace CustomAudio
             }
         }
 
+        [HarmonyPatch(typeof(PlayerInputDispatcher), "Update")]
+        public static class PlayerInputDispatcher_Update_Patch
+        {
+            public static void Postfix()
+            {
+                if (!modEnabled.Value)
+                    return;
+                if (Managers.GetManager<WindowsHandler>()?.GetHasUiOpen() == true)
+                    return;
 
+                if (reloadKey.Value != Key.None && Keyboard.current != null && Keyboard.current[reloadKey.Value].wasPressedThisFrame)
+                {
+                    Dbgl($"Pressed manual reload key");
+                    SetClips(Managers.GetManager<AudioResourcesHandler>());
+                    return;
+                }
+            }
+        }
         [HarmonyPatch(typeof(PopupsHandler), "Start")]
         public static class PopupsHandler_Start_Patch
         {
